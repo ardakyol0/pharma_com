@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 🔐 USERS: sadece okunabilir
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 🔐 VOTES: sadece okunabilir
+    match /votes/{voteId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 🔐 RESULTS: herkese açık okuma
+    match /results/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 🔐 METADATA: sadece okuma
+    match /metadata/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 🔐 RAFFLE: sadece okuma
+    match /raffle_participants/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 🚫 Default: her şey kapalı
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
